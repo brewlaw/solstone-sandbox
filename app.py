@@ -1,4 +1,4 @@
-app_code = '''import os
+clean_app = '''import os
 import pandas as pd
 import streamlit as st
 
@@ -1169,18 +1169,18 @@ if col_chat:
                 else "UNBOUND"
             )
             reply_text = (
-                "**Concept searched:** Self-distribution & wholesale fulfillment\n\n"
+                "**Concept searched:** Self-distribution & wholesale fulfillment\\n\\n"
                 "**Short answer:** No. Nonresident manufacturer license holders may solicit orders directly from "
                 "Colorado retailers, but fulfillment and delivery must go through a licensed in-state Colorado "
-                "wholesaler rather than direct self-distribution to retailers.\n\n"
+                "wholesaler rather than direct self-distribution to retailers.\\n\\n"
                 f"*Active scope: {scope_str} | Entity: {st.session_state.current_company}*"
             )
             st.session_state.chat_history.append({"role": "assistant", "content": reply_text})
             st.rerun()
 '''
 
-compile(app_code, "app.py", "exec")
 with open("app.py", "w", encoding="utf-8") as f:
-    f.write(app_code)
+    f.write(clean_app)
 
-print("Verified clean app.py, lines:", len(app_code.splitlines()))
+compile(clean_app, "app.py", "exec")
+print("app.py compiled with zero errors! Line count:", len(clean_app.splitlines()))
