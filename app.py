@@ -264,7 +264,9 @@ LEGAL_AUTHORITIES = [
             "Regulation 47-924: No licensed Colorado wholesaler or importer shall import or sell vinous or spirituous liquors "
             "or malt liquor unless the brand and supplier have been registered with the Division and designated as an "
             "authorized primary source of supply. Suppliers must identify Colorado designated wholesalers authorized to "
-            "distribute their brands. Regulation 47-100 (B-C): “Manufacturer” means a Colorado licensed brewery, winery, "
+            "distribute their brands."
+            "<br><br>"
+            "Regulation 47-100 (B-C): “Manufacturer” means a Colorado licensed brewery, winery, "
             "limited winery, distillery, vintner’s restaurant, distillery pub or brew pub as defined by section 44-3-103, "
             "C.R.S. “Nonresident manufacturer” means a Colorado licensee that manufactures malt liquor or fermented malt "
             "beverages outside the state of Colorado and has been issued a Brewer's Notice by the Alcohol and Tobacco Tax "
@@ -278,7 +280,9 @@ LEGAL_AUTHORITIES = [
             "CO LED DR 8500 (2026): Out-of-state suppliers and nonresident manufacturers shipping into Colorado are subject "
             "to an initial state application fee of $1,550 and an annual license fee of $300 (Manufacturer/Importer Malt, "
             "Vinous, Spirituous). Winery Direct Shipper Permit fee is $100. Sole source fee is $100. New product brand "
-            "registration fee is $0. CDOR Excise 13 & 21: Nonresident manufacturers and out-of-state suppliers shipping "
+            "registration fee is $0."
+            "<br><br>"
+            "CDOR Excise 13 & 21: Nonresident manufacturers and out-of-state suppliers shipping "
             "beer, wine, or spirits to licensed Colorado wholesalers are NOT required to file monthly sales reports or "
             "follow-up activity returns with the state. The legal burden of submitting monthly excise tax returns "
             "(DR 0442 / DR 0445) and reporting quantities received falls exclusively upon the Colorado in-state "
@@ -650,7 +654,7 @@ if st.session_state.active_left_tab == "RAGnarbot AI":
                     st.rerun()
             if is_open:
                 st.markdown(
-                    f'<div class="license-card"><div class="license-endorsements">{item["text"]}</div></div>',
+                    f'<div class="license-card"><div class="license-endorsements">{item["text"].replace(chr(10)+chr(10), "<br><br>")}</div></div>',
                     unsafe_allow_html=True,
                 )
 
