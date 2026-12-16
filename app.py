@@ -1,4 +1,4 @@
-clean_app = '''import os
+code = r'''import os
 import pandas as pd
 import streamlit as st
 
@@ -171,17 +171,17 @@ def resolve_logo_path():
     return None
 
 
-# --- MOCK DATA: ENTITIES + PEER INSIGHT & WALKTHROUGH SCENARIO ---
+# --- MOCK DATA: HOME-STATE FIRST PROFILES + CROSS-BORDER / OUT-OF-STATE FILTERS ---
 ENTITIES_DATA = {
     "Superhero Brewery": {
         "company": "Superhero Brewery",
         "hq": "Virginia",
-        "type": "Out-of-State Brewery (Nonresident Malt Liquor Manufacturer)",
+        "type": "Home-State Brewery (VA) — Cross-Border / Out-of-State Expansion",
         "uuid": "ENT-7741-SUPERHERO-VA",
         "default_context": [
-            "JURIS - COLORADO (CO)",
+            "JURIS - VIRGINIA (VA)",
             "COMMODITY - BEER / MALT BEVERAGE",
-            "LICENSE - NONRESIDENT MANUFACTURER",
+            "LICENSE - BREWERY (HOME STATE)",
         ],
         "deadlines": [
             {
@@ -210,13 +210,13 @@ ENTITIES_DATA = {
             },
             {
                 "jurisdiction": "Virginia (VA)",
-                "license_name": "Virginia Brewery License (Origin State)",
+                "license_name": "Virginia Brewery License (Home State)",
                 "id_num": "VA-BR-44109",
                 "issued": "2020-07-01",
                 "expires": "2027-07-01",
                 "status": "ACTIVE",
-                "endorsements": "Home-State Brewing Operations in Virginia; Eligible for Out-of-State Shipping / Nonresident Manufacturer Qualification",
-                "context_tag": "LICENSE - NONRESIDENT MANUFACTURER",
+                "endorsements": "Base home-state brewery license in Virginia; additional nonresident/out-of-state licenses apply when operating or shipping into another state",
+                "context_tag": "LICENSE - BREWERY (HOME STATE)",
             },
             {
                 "jurisdiction": "Colorado (CO)",
@@ -225,7 +225,7 @@ ENTITIES_DATA = {
                 "issued": "2022-03-10",
                 "expires": "2027-03-10",
                 "status": "ACTIVE",
-                "endorsements": "May solicit orders from licensed Colorado retailers; fulfillment and delivery must go through a licensed in-state Colorado wholesaler",
+                "endorsements": "Additional out-of-state license in Colorado: may solicit orders from licensed Colorado retailers; fulfillment and delivery must go through a licensed in-state Colorado wholesaler",
                 "context_tag": "LICENSE - NONRESIDENT MANUFACTURER",
             },
         ],
@@ -281,12 +281,12 @@ ENTITIES_DATA = {
     "ABC Winery": {
         "company": "ABC Winery",
         "hq": "Charlottesville, VA",
-        "type": "Estate & Out-of-State Winery",
+        "type": "Home-State Winery (VA)",
         "uuid": "ENT-4102-ABCWINERY",
         "default_context": [
             "JURIS - VIRGINIA (VA)",
             "COMMODITY - WINE / VINOUS",
-            "LICENSE - WINERY",
+            "LICENSE - WINERY (HOME STATE)",
         ],
         "deadlines": [
             {
@@ -308,13 +308,23 @@ ENTITIES_DATA = {
                 "context_tag": "LICENSE - BONDED WINERY",
             },
             {
+                "jurisdiction": "Virginia (VA)",
+                "license_name": "Virginia Winery License (Home State)",
+                "id_num": "VA-WN-22014",
+                "issued": "2018-04-01",
+                "expires": "2027-04-01",
+                "status": "ACTIVE",
+                "endorsements": "Base home-state winery license in Virginia",
+                "context_tag": "LICENSE - WINERY (HOME STATE)",
+            },
+            {
                 "jurisdiction": "Colorado (CO)",
                 "license_name": "Winery Direct Shipper's Permit",
                 "id_num": "WDS-2020-0192",
                 "issued": "2020-11-04",
                 "expires": "2027-11-04",
                 "status": "ACTIVE",
-                "endorsements": "Direct-to-Consumer Common Carrier Shipping & Wholesale Distribution via Licensed Wholesaler",
+                "endorsements": "Additional out-of-state permit for direct-to-consumer shipping & wholesale distribution via licensed wholesaler",
                 "context_tag": "LICENSE - WINERY DIRECT SHIPPER",
             },
         ],
@@ -349,12 +359,12 @@ ENTITIES_DATA = {
     "Zed Distillery": {
         "company": "Zed Distillery",
         "hq": "Richmond, VA",
-        "type": "Distilled Spirits Plant (DSP)",
+        "type": "Home-State Distillery (VA)",
         "uuid": "ENT-6729-ZEDDSP",
         "default_context": [
             "JURIS - VIRGINIA (VA)",
             "COMMODITY - SPIRITS",
-            "LICENSE - DISTILLERY",
+            "LICENSE - DISTILLERY (HOME STATE)",
         ],
         "deadlines": [],
         "licenses": [
@@ -367,7 +377,17 @@ ENTITIES_DATA = {
                 "status": "VALID",
                 "endorsements": "Distilling, Bottling & Bonded Storage; Federal COLA Compliance",
                 "context_tag": "LICENSE - DISTILLED SPIRITS PLANT",
-            }
+            },
+            {
+                "jurisdiction": "Virginia (VA)",
+                "license_name": "Virginia Distillery License (Home State)",
+                "id_num": "VA-DS-10488",
+                "issued": "2019-10-01",
+                "expires": "2027-10-01",
+                "status": "ACTIVE",
+                "endorsements": "Base home-state distillery license in Virginia",
+                "context_tag": "LICENSE - DISTILLERY (HOME STATE)",
+            },
         ],
         "brands": [
             {
@@ -392,12 +412,12 @@ ENTITIES_DATA = {
     "Wyngman Brewing Co.": {
         "company": "Wyngman Brewing Company LLC",
         "hq": "Denver, CO",
-        "type": "Craft Brewery (Manufacturer)",
+        "type": "Home-State Brewery (CO)",
         "uuid": "ENT-8924-WYNGMAN",
         "default_context": [
             "JURIS - COLORADO (CO)",
             "COMMODITY - BEER / MALT BEVERAGE",
-            "LICENSE - BREWERY",
+            "LICENSE - BREWERY (HOME STATE)",
         ],
         "deadlines": [
             {
@@ -426,13 +446,13 @@ ENTITIES_DATA = {
             },
             {
                 "jurisdiction": "Colorado (CO)",
-                "license_name": "Manufacturer - Malt Liquor",
+                "license_name": "Manufacturer - Malt Liquor (Colorado Brewery)",
                 "id_num": "03-88491-0001",
                 "issued": "2021-06-01",
                 "expires": "2027-06-01",
                 "status": "ACTIVE",
-                "endorsements": "Malt Liquor Manufacturing & Approved Sales Room / Distribution Rules",
-                "context_tag": "LICENSE - BREWERY",
+                "endorsements": "Base Colorado brewery license for in-state manufacturing and approved privileges",
+                "context_tag": "LICENSE - BREWERY (HOME STATE)",
             },
         ],
         "brands": [
@@ -478,7 +498,7 @@ ENTITIES_DATA = {
         "default_context": [
             "JURIS - COLORADO (CO)",
             "COMMODITY - BEER / MALT BEVERAGE",
-            "LICENSE - NONRESIDENT MANUFACTURER",
+            "LICENSE - BREWERY (HOME STATE)",
         ],
         "deadlines": [],
         "licenses": [],
@@ -490,6 +510,12 @@ ENTITIES_DATA = {
 }
 
 DEFAULT_QUESTION = "Can an out-of-state brewery self-distribute beer directly to licensed retailers in Colorado?"
+
+# Plain-English Concepts Searched (capped at 2 concepts per inquiry)
+DEFAULT_CONCEPTS_SEARCHED = [
+    "Out-of-state sales & licensing",
+    "Self-distribution & wholesale fulfillment",
+]
 
 LEGAL_AUTHORITIES = [
     {
@@ -524,7 +550,7 @@ LEGAL_AUTHORITIES = [
 
 SHIPPING_REQUIREMENTS = [
     "Active federal TTB Brewer's Notice and approved TTB Certificates of Label Approval (COLAs) for each beer brand/label.",
-    "Required Colorado nonresident manufacturer or importer authorization.",
+    "Required Colorado nonresident manufacturer or importer authorization for out-of-state sales into Colorado.",
     "Designated licensed Colorado wholesaler to fulfill and deliver orders to licensed Colorado retailers (no direct self-distribution to retailers).",
     "Colorado brand/label registration and sole-source filing prior to selling or shipping into Colorado.",
 ]
@@ -544,6 +570,20 @@ PEER_INSIGHT_DATA = {
     "licenses_held": "Wholesaler - Malt Liquor (C.R.S. § 44-3-407)",
     "brands_registered": "14 active beer brands registered in Colorado",
 }
+
+
+def identify_concepts(question_text: str) -> list:
+    """Return up to 2 plain-English concepts searched for a query."""
+    q = (question_text or "").lower()
+    concepts = []
+    if any(k in q for k in ["out-of-state", "out of state", "nonresident", "ship", "import", "license"]):
+        concepts.append("Out-of-state sales & licensing")
+    if any(k in q for k in ["self-distribute", "self distribute", "wholesaler", "distributor", "retailer", "fulfill"]):
+        concepts.append("Self-distribution & wholesale fulfillment")
+    if not concepts:
+        concepts = DEFAULT_CONCEPTS_SEARCHED.copy()
+    return concepts[:2]
+
 
 # --- SESSION STATE INITIALIZATION ---
 if "current_company" not in st.session_state:
@@ -572,7 +612,10 @@ if "chat_history" not in st.session_state:
     st.session_state.chat_history = [
         {
             "role": "assistant",
-            "content": "Solstone RagnarBox ready. Concept searched: Self-distribution & wholesale fulfillment.",
+            "content": (
+                "Solstone RagnarBox ready. Concepts searched: "
+                "Out-of-state sales & licensing; Self-distribution & wholesale fulfillment."
+            ),
         }
     ]
 if "review_data" not in st.session_state:
@@ -625,7 +668,8 @@ def add_context_dialog():
             options = ["Beer / Malt Beverage", "Wine / Vinous", "Spirits"]
         elif category == "License Type":
             options = [
-                "Nonresident Manufacturer",
+                "Brewery (Home State)",
+                "Nonresident Manufacturer (Out-of-State)",
                 "Manufacturer",
                 "Wholesaler",
                 "Importer",
@@ -633,10 +677,10 @@ def add_context_dialog():
             ]
         else:
             options = [
-                "Self-Distribution & Wholesale Fulfillment",
-                "Brand & Label Registration",
-                "Excise Tax & Reporting",
-                "Trade Samples & Representatives",
+                "Out-of-state sales & licensing",
+                "Self-distribution & wholesale fulfillment",
+                "Brand & label registration",
+                "Excise tax & reporting",
             ]
         selection = st.selectbox("Options", options)
 
@@ -787,9 +831,8 @@ with col_h2:
 
 st.markdown("**Active Scope Filters:**")
 st.caption(
-    "The system is only considering these parameters. "
-    "If you would like to also consider, e.g., laws relating to wine, TTB, another state, etc., "
-    'click "Add" to include those as well.'
+    "Defaults to your home-state profile and base license. "
+    "Use + Add to include another state or an additional nonresident/out-of-state license, or click ✕ to remove a filter."
 )
 
 filter_cols = st.columns(min(len(st.session_state.active_context) + 1, 5))
@@ -827,9 +870,9 @@ with col_workspace:
     if nav == "Step-by-Step Inquiry Flow":
         st.subheader("Step-by-Step Compliance Inquiry Flow")
         st.caption(
-            "1. Review or adjust scope filters above (remove with ✕ or add with + Add) → "
+            "1. Review or adjust home-state / scope filters above (remove with ✕ or add with + Add) → "
             "2. Enter your question and submit → "
-            "3. Inspect the plain-English concept, short answer, expandable long answer, expandable rules/regs/guidance, related FAQs, and Peer Review."
+            "3. Inspect the plain-English concepts searched, short answer, expandable long answer, expandable rules/regs/guidance, related FAQs, and Peer Review."
         )
 
         with st.form("inquiry_search_form", clear_on_submit=False):
@@ -853,8 +896,10 @@ with col_workspace:
             st.rerun()
 
         if st.session_state.query_submitted and st.session_state.submitted_query:
+            concepts_list = identify_concepts(st.session_state.submitted_query)
+            concepts_display = "; ".join(concepts_list)
             st.markdown(
-                '<div class="concept-box"><b>Concept searched:</b> Self-distribution &amp; wholesale fulfillment</div>',
+                f'<div class="concept-box"><b>Concepts searched:</b> {concepts_display}</div>',
                 unsafe_allow_html=True,
             )
 
@@ -1136,9 +1181,8 @@ if col_chat:
     with col_chat:
         st.markdown("### ✨ SOLSTONE RAGNARBOX")
         st.caption(
-            "The system is only considering these parameters. "
-            "If you would like to also consider, e.g., laws relating to wine, TTB, another state, etc., "
-            'click "Add" to include those as well.'
+            "Defaults to your home-state profile and base license. "
+            "Use + Add to include another state or an additional nonresident/out-of-state license, or click ✕ to remove a filter."
         )
 
         rb_cols = st.columns(min(len(st.session_state.active_context) + 1, 5))
@@ -1168,19 +1212,20 @@ if col_chat:
                 if st.session_state.active_context
                 else "UNBOUND"
             )
+            concepts_str = "; ".join(identify_concepts(user_prompt))
             reply_text = (
-                "**Concept searched:** Self-distribution & wholesale fulfillment\\n\\n"
+                f"**Concepts searched:** {concepts_str}\n\n"
                 "**Short answer:** No. Nonresident manufacturer license holders may solicit orders directly from "
                 "Colorado retailers, but fulfillment and delivery must go through a licensed in-state Colorado "
-                "wholesaler rather than direct self-distribution to retailers.\\n\\n"
+                "wholesaler rather than direct self-distribution to retailers.\n\n"
                 f"*Active scope: {scope_str} | Entity: {st.session_state.current_company}*"
             )
             st.session_state.chat_history.append({"role": "assistant", "content": reply_text})
             st.rerun()
 '''
 
+compile(code, "app.py", "exec")
 with open("app.py", "w", encoding="utf-8") as f:
-    f.write(clean_app)
+    f.write(code)
 
-compile(clean_app, "app.py", "exec")
-print("app.py compiled with zero errors! Line count:", len(clean_app.splitlines()))
+print("Successfully compiled and wrote app.py; lines:", len(code.splitlines()))
